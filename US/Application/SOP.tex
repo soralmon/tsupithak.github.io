@@ -1,0 +1,79 @@
+\documentclass[12pt]{article}
+\usepackage[
+  a4paper,
+  margin=1in,
+  headsep=18pt, % separation between header rule and text
+]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\newcommand{\statement}[1]{\medskip\noindent
+  \textcolor{black}{\textbf{#1}}\space
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{
+\textsc{\soptitle}\hfill\footnotesize
+\textbf{\yourname}\\
+\school\hfill\yourintent}
+\fancyfoot[C]{\footnotesize\thepage}
+
+\let\oldcenter\center
+\let\oldendcenter\endcenter
+\renewenvironment{center}{\setlength\topsep{0pt}\oldcenter}{\oldendcenter}
+
+\newcommand{\wordcount}{
+\begin{center}
+\rule{0.75\textwidth}{.4pt}\\
+{\footnotesize A statement of \numwords \ words}
+\end{center}
+}
+
+\newif\ifcomments
+
+\newcommand{\comment}[1]{}
+\newcommand{\todo}[1]{\ifcomments\textcolor{red}{TODO: #1}\fi}
+
+%%%%%%%%%%%%%%%%%%%%% Edit this section %%%%%%%%%%%%%%%%%%%%
+
+\commentstrue
+
+\newcommand{\soptitle}{Statement of Purpose}
+\newcommand{\yourname}{Supithak Tanathorn}
+\newcommand{\yourintent}{Applicant for a PhD in Quantum Science and Engineering Program}
+\newcommand{\school}{Harvard University}
+% \newcommand{\advisorfirstname}{FirstName}
+% \newcommand{\advisorlastname}{LastName}
+% \newcommand{\advisorfull}{Prof. \advisorfirstname \ \advisorlastname}
+% \newcommand{\advisor}{Prof. \advisorlastname}
+\newcommand{\numwords}{\todo{number}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[
+  breaklinks,
+  pdftitle={\yourname - \soptitle},
+  pdfauthor={\yourname},
+  unicode,
+  colorlinks,
+  urlcolor={blue!80!black}
+]{hyperref}
+
+\begin{document}
+
+\statement{Introduction} I learned about the beauty of control theory, before I even know it exist. 
+My journey begins during the Robot Design Camp 2017, where I was assigned to build an automatic path tracking robot.
+At that time, because of the robot size, it keep overshooted and getting out of track.
+I applied PID to the algorithm without really understanding it and learned about the Ziegler-Nichol's tuning method, 
+making my robot the only one that never malfunctioned during the competition. This success expand my curiosity in control theory,
+and my fascination stays with me ever since, from my undergraduate studies, undergraduate research, and master's research at the University of Tokyo.
+
+\statement{Goals}
+
+
+% \footnote{Footnote}
+% \wordcount
+
+\end{document}
